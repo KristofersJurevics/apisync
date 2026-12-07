@@ -21,7 +21,7 @@ class ListOutput(BasicOutput):
         self,
         parser: BasicParser,
         raw_type: str,  # ["text", "json"] removed Literal for old python
-        json_searchpath: list = [],
+        json_searchpath: list = None,
         data: list = None,
         is_async: bool = False,
     ):
@@ -29,7 +29,7 @@ class ListOutput(BasicOutput):
         self.parser = parser
         self.data = data or []
         self.raw_type = raw_type
-        self.json_searchpath = json_searchpath
+        self.json_searchpath = [] if json_searchpath is None else json_searchpath
 
     def set_data(self, new_data=None):
         processed_data = self.process_data(new_data)

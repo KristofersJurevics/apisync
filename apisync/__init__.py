@@ -8,10 +8,13 @@ def create_pull(
     output_type: str,
     parser_type: str,
     response_type: str,
-    engine_kwargs: dict = {},
-    output_kwargs: dict = {},
-    parser_kwargs: dict = {},
+    engine_kwargs: dict = None,
+    output_kwargs: dict = None,
+    parser_kwargs: dict = None,
 ) -> BasicEngine:
+    engine_kwargs = {} if engine_kwargs is None else engine_kwargs
+    output_kwargs = {} if output_kwargs is None else output_kwargs
+    parser_kwargs = {} if parser_kwargs is None else parser_kwargs
     return create_engine(
         engine_type=api_type,
         output=create_output(

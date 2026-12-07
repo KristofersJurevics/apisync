@@ -90,12 +90,12 @@ class MultiRestEngine(BasicEngine):
         url_list: list,
         output: BasicOutput,
         concurrency: int = 5,
-        request_kwargs: dict = {},
+        request_kwargs: dict = None,
     ):
         self.url_list = url_list
         self.concurrency = concurrency
         self.output = output
-        self.request_kwargs = request_kwargs
+        self.request_kwargs = {} if request_kwargs is None else request_kwargs
 
     async def gather_tasks(self):
         async with aiohttp.ClientSession() as session:

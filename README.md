@@ -95,6 +95,14 @@ apisync/
 example.py             # runnable example
 ```
 
+## Tests
+
+With the dependencies above installed, run the offline regression suite:
+
+```sh
+python -m unittest discover -s tests -v
+```
+
 ## Roadmap
 
 - File (CSV / JSON) and database outputs
